@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yogita Sureka | Luxury Interiors Kolkata</title>
+    <meta name="description" content="Kolkata's Premier Interior Design Studio. Luxury, Glamour, and Vibrant Colors. Featured in AD, Elle Decor, and Good Homes.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            --c-bg: #FFFFFF;
+            --c-text: #0a0a0a;
+            --c-grey: #757575;
+            --c-accent: #9C7C4B; /* Champagne Gold */
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: var(--c-bg);
+            color: var(--c-text);
+            font-family: var(--font-sans);
+            font-weight: 300;
+            cursor: none; /* Hide default cursor */
+            overflow-x: hidden;
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        #cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--c-text);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.15s ease, background 0.15s ease;
+            transform: translate(-50%, -50%);
+        }
+        #cursor.view-cursor {
+            transform: translate(-50%, -50%) scale(4);
+            background: #fff;
+            border: none;
+            mix-blend-mode: exclusion;
+        }
+        #cursor.view-cursor::after {
+            content: 'VIEW';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8px;
+            letter-spacing: 1px;
+            color: #000;
+            font-weight: 600;
+        }
+
+        /* --- MAGNETIC NAV --- */
+        nav {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            mix-blend-mode: difference;
+        }
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: #fff;
+            position: relative;
+            z-index: 10;
+        }
+        .nav-links { display: flex; gap: 3rem; }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 5px 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 1px;
+            background: #fff;
+            transition: width 0.4s var(--ease-out);
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 120%;
+            background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.6);
+            will-change: transform;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            color: #fff;
+            mix-blend-mode: difference;
+        }
+        
+        /* Text Reveal Animation */
+        .reveal-text {
+            overflow: hidden;
+            display: block;
+            line-height: 1;
+        }
+        .reveal-text span {
+            display: inline-block;
+            transform: translateY(120%);
+        }
+        
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 10vw, 9rem);
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .section-about {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 10rem 8rem;
+            gap: 8rem;
+            align-items: center;
+            background: var(--c-bg);
+            position: relative;
+        }
+        .about-text h2 {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+        }
+        .about-text p {
+            color: var(--c-grey);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        .btn-wrapper { display: inline-block; overflow: hidden; }
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            border: 1px solid var(--c-text);
+            color: var(--c-text);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s ease;
+            background: transparent;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--c-text);
+            transform: translateY(100%);
+            transition: transform 0.4s var(--ease-out);
+            z-index: -1;
+        }
+        .btn:hover { color: #fff; }
+        .btn:hover::before { transform: translateY(0); }
+
+        /* Image Parallax Container */
+        .parallax-container {
+            height: 600px;
+            overflow: hidden;
+        }
+        .parallax-img {
+            width: 100%;
+            height: 120%;
+            object-fit: cover;
+            will-change: transform;
+        }
+
+        /* --- MARQUEE --- */
+        .marquee-section {
+            padding: 4rem 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            background: #fafafa;
+            overflow: hidden;
+        }
+        .marquee {
+            display: flex;
+            width: max-content;
+            animation: scroll 20s linear infinite;
+        }
+        .marquee-item {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: #ccc;
+            padding: 0 4rem;
+            white-space: nowrap;
+        }
+        .marquee-item span { color: var(--c-text); font-style: italic; }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- PORTFOLIO --- */
+        .section-portfolio {
+            padding: 10rem 4rem;
+            background: #fff;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 6rem;
+            padding: 0 4rem;
+        }
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            overflow: hidden;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem;
+        }
+        .project-item {
+            position: relative;
+            min-height: 600px;
+            overflow: hidden;
+        }
+        .project-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s var(--ease-out);
+            filter: grayscale(0.3);
+        }
+        .project-item:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0);
+        }
+        .project-meta {
+            position: absolute;
+            bottom: 0; left: 0;
+            padding: 3rem;
+            color: #fff;
+            z-index: 5;
+            mix-blend-mode: difference;
+        }
+        .project-meta h3 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            font-weight: 400;
+        }
+        .project-meta span {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #0a0a0a;
+            color: #fff;
+            padding: 8rem;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 4rem;
+        }
+        .footer-title {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+        .contact-link {
+            display: block;
+            font-size: 1.5rem;
+            color: #fff;
+            text-decoration: none;
+            border-bottom: 1px solid #333;
+            padding: 1rem 0;
+            transition: letter-spacing 0.3s ease;
+        }
+        .contact-link:hover { letter-spacing: 2px; color: var(--c-accent); }
+        .socials { margin-top: 4rem; }
+        .socials a {
+            color: #757575;
+            margin-right: 2rem;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .section-about, footer, .section-portfolio { grid-template-columns: 1fr; padding: 4rem 2rem; }
+            nav { padding: 1rem 2rem; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3rem; }
+            .section-title { font-size: 2.5rem; }
+            #cursor { display: none; }
+            body { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor Element -->
+    <div id="cursor"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">Yogita Sureka</a>
+        <div class="nav-links">
+            <a href="#about">Studio</a>
+            <a href="#portfolio">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg" data-speed="0.1"></div>
+        <div class="hero-content">
+            <div class="reveal-text"><span class="hero-title">Luxury</span></div>
+            <div class="reveal-text"><span class="hero-title">in Detail</span></div>
+            <p>Interior Design Studio | Kolkata</p>
+        </div>
+    </section>
+
+    <!-- Marquee Section -->
+    <div class="marquee-section">
+        <div class="marquee">
+            <!-- Duplicate content for seamless loop -->
+            <div class="marquee-item">Featured in <span>Architectural Digest</span></div>
+            <div class="marquee-item">Featured in <span>Elle Decor</span></div>
+            <div class="marquee-item">Featured in <span>Good Homes</span></div>
+            <div class="marquee-item">Featured in <span>A+D</span></div>
+            <!-- Repeat for seamless scroll -->
+            <div class="marquee-item">Featured in <span>Architectural Digest</span></div>
+            <div class="marquee-item">Featured in <span>Elle Decor</span></div>
+            <div class="marquee-item">Featured in <span>Good Homes</span></div>
+            <div class="marquee-item">Featured in <span>A+D</span></div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="section-about" id="about">
+        <div class="about-text">
+            <h2 class="section-title">
+                <div class="reveal-text"><span>Designing</span></div>
+                <div class="reveal-text"><span>Narratives</span></div>
+            </h2>
+            <p>We are a Kolkata-based design studio dedicated to the art of luxury interiors. Our philosophy is rooted in a deep appreciation for vibrant colors and timeless glamour.</p>
+            <p>Every project is a unique narrative, meticulously crafted to reflect the soul of its inhabitants. From concept to creation, we transform spaces into experiential masterpieces.</p>
+            <div class="btn-wrapper">
+                <a href="#portfolio" class="btn">View Portfolio</a>
+            </div>
+        </div>
+        <div class="parallax-container">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1000" class="parallax-img" alt="Interior Detail" data-speed="0.05">
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section-portfolio" id="portfolio">
+        <div class="section-header">
+            <h2 class="section-title">
+                <div class="reveal-text"><span>Selected</span></div>
+                <div class="reveal-text"><span>Works</span></div>
+            </h2>
+        </div>
+        
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-item" data-cursor="view">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1000" alt="Project 1">
+                <div class="project-meta">
+                    <span>Residential</span>
+                    <h3>The Vermilion House</h3>
+                </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="project-item" data-cursor="view">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1000" alt="Project 2">
+                <div class="project-meta">
+                    <span>Penthouse</span>
+                    <h3>Sky High Glamour</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-left">
+            <h2 class="footer-title">Let's create something extraordinary together.</h2>
+            <a href="mailto:studio@yogitasureka.com" class="contact-link">studio@yogitasureka.com</a>
+            <a href="https://www.instagram.com/yogitasureka_/" target="_blank" class="contact-link">Instagram</a>
+        </div>
+        <div class="footer-right">
+            <div class="socials">
+                <p style="color:#757575; margin-bottom:1rem;">Location</p>
+                <h3>Kolkata, India</h3>
+            </div>
+            <div class="socials" style="margin-top: 3rem;">
+                <p style="color:#757575; margin-bottom:1rem;">Connect</p>
+                <a href="#">LinkedIn</a>
+                <a href="#">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // --- 1. CUSTOM CURSOR LOGIC ---
+        const cursor = document.getElementById('cursor');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', e => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            // Damping effect for smooth lag
+            cursorX += (mouseX - cursorX) * 0.1;
+            cursorY += (mouseY - cursorY) * 0.1;
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Cursor State Change on Hover
+        const hoverables = document.querySelectorAll('a, .project-item, button');
+        hoverables.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.classList.add('view-cursor');
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.classList.remove('view-cursor');
+            });
+        });
+
+        // --- 2. TEXT REVEAL ANIMATION (ON SCROLL) ---
+        const reveals = document.querySelectorAll('.reveal-text span');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.transform = 'translateY(0)';
+                    entry.target.style.transition = 'transform 1s cubic-bezier(0.16, 1, 0.3, 1)';
+                    revealObserver.unobserve(entry.target); // Animate once
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(span => {
+            revealObserver.observe(span);
+        });
+
+        // --- 3. PARALLAX SCROLLING ---
+        const parallaxElements = document.querySelectorAll('[data-speed]');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.pageYOffset;
+            
+            parallaxElements.forEach(el => {
+                const speed = parseFloat(el.dataset.speed);
+                const yPos = -(scrollY * speed);
+                el.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // --- 4. MAGNETIC BUTTONS (Simple Implementation) ---
+        const magneticLinks = document.querySelectorAll('.nav-links a');
+
+        magneticLinks.forEach(link => {
+            link.addEventListener('mousemove', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                this.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            });
+
+            link.addEventListener('mouseleave', function() {
+                this.style.transform = 'translate(0, 0)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+        });
+
+    </script>
+</body>
+</html>
